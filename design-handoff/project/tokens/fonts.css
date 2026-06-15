@@ -1,0 +1,8 @@
+/* ── Espelho do Louco · Webfonts ────────────────────────────────────
+   Pixel typefaces sourced from Google Fonts.
+   - Jacquard 24  → blackletter / gothic pixel — DISPLAY (titles, the seal)
+   - DotGothic16  → clean pixel — BODY / UI
+   - Pixelify Sans → clean pixel alt — small labels, numerals
+   All rendering is pixelated; never anti-aliased smooth.
+   ------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Jacquard+24&family=DotGothic16&family=Pixelify+Sans:wght@400..700&display=swap');

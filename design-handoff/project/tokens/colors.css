@@ -1,0 +1,63 @@
+/* ── Espelho do Louco · Color tokens ────────────────────────────────
+   "Muted yet dramatic." A dark base lit by a single candle.
+   Never pure black / pure white. Cold silver, crimson constellations,
+   gray scrying-fog, a rare warmth of candle-gold.
+   ------------------------------------------------------------------- */
+:root {
+  /* ── Base — the void above the Gray Fog ── */
+  --void:        #08070e;  /* deepest near-black, blue-violet cast */
+  --abyss:       #0b0e14;  /* primary surface ground               */
+  --abyss-2:     #111521;  /* raised surface                       */
+  --abyss-3:     #181d2c;  /* hover / inset panel                  */
+  --grave:       #1f2433;  /* chunky pixel border, low contrast    */
+
+  /* ── Silver — frames, contours, the Seal, text ── */
+  --silver-1:    #e8eaee;  /* brightest — display text, mask       */
+  --silver-2:    #9da3b4;  /* body silver — contours, secondary    */
+  --silver-3:    #6b7180;  /* dim silver — captions, disabled      */
+  --silver-edge: #c4c8d2;  /* polished metal highlight on frames   */
+
+  /* ── Crimson — the accent, the constellation, the Fool's stars ── */
+  --crimson:       #c8102e;  /* primary accent / live stars        */
+  --crimson-bright:#e63148;  /* glow peak of a twinkle             */
+  --crimson-deep:  #8a0f1a;  /* deep blood, pressed states         */
+  --crimson-ash:   #4a1118;  /* crimson sunk into shadow           */
+
+  /* ── Mist — the Gray Fog ── */
+  --mist:        #5e5356;  /* drifting fog body                    */
+  --mist-pale:   #8b8389;  /* fog catching candlelight             */
+  --mist-deep:   #2c2a30;  /* fog in deep shadow                   */
+
+  /* ── Candle — rare warmth, used sparingly ── */
+  --candle:      #d4af37;  /* gilt highlight, the lantern flame    */
+  --candle-deep: #9c7d22;  /* tarnished gilt                       */
+
+  /* ── Semantic aliases ── */
+  --bg-widget:        var(--abyss);
+  --bg-surface:       var(--abyss-2);
+  --bg-raised:        var(--abyss-3);
+  --bg-inset:         var(--void);
+
+  --text-display:     var(--silver-1);
+  --text-body:        var(--silver-2);
+  --text-muted:       var(--silver-3);
+  --text-accent:      var(--crimson-bright);
+  --text-gilt:        var(--candle);
+
+  --border-pixel:     var(--grave);
+  --border-frame:     var(--silver-2);
+  --border-frame-lit: var(--silver-edge);
+
+  --accent:           var(--crimson);
+  --accent-glow:      var(--crimson-bright);
+  --accent-press:     var(--crimson-deep);
+
+  --progress-track:   var(--abyss-3);
+  --progress-fill:    var(--crimson);
+  --progress-glow:    var(--crimson-bright);
+
+  /* ── Tonal washes (for layered mist / glows) ── */
+  --glow-crimson:  0 0 12px rgba(230, 49, 72, 0.55);
+  --glow-candle:   0 0 10px rgba(212, 175, 55, 0.45);
+  --glow-silver:   0 0 8px  rgba(232, 234, 238, 0.30);
+}

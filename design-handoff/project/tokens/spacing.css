@@ -1,0 +1,53 @@
+/* ── Espelho do Louco · Spacing, borders, shadows ───────────────────
+   Pixel discipline: chunky, even steps. No soft rounding — corners are
+   hard or stepped. Shadows are HARD (offset blocks), not blurred (except
+   crimson/candle GLOWS, which bloom).
+   ------------------------------------------------------------------- */
+:root {
+  /* ── Spacing — multiples of 4 (the pixel grid) ── */
+  --sp-0:   0px;
+  --sp-1:   4px;
+  --sp-2:   8px;
+  --sp-3:   12px;
+  --sp-4:   16px;
+  --sp-5:   20px;
+  --sp-6:   24px;
+  --sp-8:   32px;
+  --sp-10:  40px;
+  --sp-12:  48px;
+
+  /* ── Radii — pixel art has NO soft corners. Hard, or a 2px nick. ── */
+  --r-none:  0px;
+  --r-nick:  2px;   /* a single-pixel chamfer, the most we allow      */
+  --r-pill:  999px; /* reserved for the scrying orb / lantern glass   */
+
+  /* ── Border widths — chunky pixel strokes ── */
+  --bw-hair:   1px;
+  --bw-pixel:  2px;   /* default chunky pixel border                  */
+  --bw-frame:  3px;   /* baroque silver frame                         */
+  --bw-heavy:  4px;   /* the Seal, hero frames                        */
+
+  /* ── HARD shadows — offset blocks, no blur (pixel drop) ── */
+  --shadow-hard:    3px 3px 0 0 var(--void);
+  --shadow-hard-lg: 5px 5px 0 0 var(--void);
+  --shadow-inset:   inset 2px 2px 0 0 rgba(8,7,14,0.9);
+
+  /* ── GLOW shadows — these bloom (the only soft light allowed) ── */
+  --shadow-crimson: 0 0 12px rgba(230,49,72,0.55), 0 0 28px rgba(200,16,46,0.30);
+  --shadow-candle:  0 0 10px rgba(212,175,55,0.45);
+  --shadow-silver:  0 0 8px  rgba(232,234,238,0.25);
+
+  /* ── Widget geometry ── */
+  --widget-collapsed:  140px; /* @kind spacing */
+  --widget-expanded-w: 340px; /* @kind spacing */
+
+  /* ── Motion ── */
+  --ease-step:   steps(1, end);                    /* @kind other */ /* hard pixel snap   */
+  --ease-step4:  steps(4, end);                    /* @kind other */ /* chunky frame anim */
+  --ease-arcane: cubic-bezier(0.34, 1.2, 0.64, 1); /* @kind other */ /* slight overshoot  */
+  --ease-soft:   cubic-bezier(0.4, 0, 0.2, 1);  /* @kind other */
+  --dur-fast:    140ms; /* @kind other */
+  --dur-base:    240ms; /* @kind other */
+  --dur-slow:    520ms; /* @kind other */
+  --dur-drift:   8s;     /* @kind other */ /* mist drift loop */
+}

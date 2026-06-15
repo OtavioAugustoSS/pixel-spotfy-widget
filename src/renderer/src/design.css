@@ -1,0 +1,80 @@
+/* ════════════════════════════════════════════════════════════════════
+   ESPELHO DO LOUCO — Design tokens (do handoff claude design)
+   "Above the Gray Fog" — pixel-art victorian-gothic cosmic-horror.
+   ════════════════════════════════════════════════════════════════════ */
+:root {
+  /* ── Base — the void above the Gray Fog ── */
+  --void:        #08070e;
+  --abyss:       #0b0e14;
+  --abyss-2:     #111521;
+  --abyss-3:     #181d2c;
+  --grave:       #1f2433;
+
+  /* ── Silver — frames, contours, the Seal, text ── */
+  --silver-1:    #e8eaee;
+  --silver-2:    #9da3b4;
+  --silver-3:    #6b7180;
+  --silver-edge: #c4c8d2;
+
+  /* ── Crimson — the accent, the constellation ── */
+  --crimson:       #c8102e;
+  --crimson-bright:#e63148;
+  --crimson-deep:  #8a0f1a;
+  --crimson-ash:   #4a1118;
+
+  /* ── Mist — the Gray Fog ── */
+  --mist:        #5e5356;
+  --mist-pale:   #8b8389;
+  --mist-deep:   #2c2a30;
+
+  /* ── Candle — rare warmth ── */
+  --candle:      #d4af37;
+  --candle-deep: #9c7d22;
+
+  /* ── Semantic aliases ── */
+  --bg-widget:   var(--abyss);
+  --bg-surface:  var(--abyss-2);
+  --bg-raised:   var(--abyss-3);
+  --bg-inset:    var(--void);
+  --text-display:var(--silver-1);
+  --text-body:   var(--silver-2);
+  --text-muted:  var(--silver-3);
+  --text-accent: var(--crimson-bright);
+  --text-gilt:   var(--candle);
+  --border-pixel:var(--grave);
+  --border-frame:var(--silver-2);
+  --border-frame-lit:var(--silver-edge);
+  --accent:      var(--crimson);
+  --accent-glow: var(--crimson-bright);
+  --accent-press:var(--crimson-deep);
+  --progress-track:var(--abyss-3);
+  --progress-fill: var(--crimson);
+  --progress-glow: var(--crimson-bright);
+
+  --glow-crimson: 0 0 12px rgba(230, 49, 72, 0.55);
+  --glow-candle:  0 0 10px rgba(212, 175, 55, 0.45);
+  --glow-silver:  0 0 8px  rgba(232, 234, 238, 0.30);
+
+  /* ── Type families ── */
+  --font-display: 'Jacquard 24', 'UnifrakturCook', serif;
+  --font-body:    'DotGothic16', 'Pixelify Sans', monospace;
+  --font-ui:      'Pixelify Sans', 'DotGothic16', monospace;
+
+  /* ── Spacing (4px grid) ── */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px;
+
+  /* ── Borders / radii ── */
+  --bw-pixel: 2px; --bw-frame: 3px; --bw-heavy: 4px;
+  --r-nick: 2px;
+
+  /* ── Shadows ── */
+  --shadow-hard:    3px 3px 0 0 var(--void);
+  --shadow-hard-lg: 5px 5px 0 0 var(--void);
+  --shadow-crimson: 0 0 12px rgba(230,49,72,0.55), 0 0 28px rgba(200,16,46,0.30);
+  --shadow-candle:  0 0 10px rgba(212,175,55,0.45);
+
+  /* ── Motion ── */
+  --ease-arcane: cubic-bezier(0.34, 1.2, 0.64, 1);
+  --ease-soft:   cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 140ms; --dur-base: 240ms; --dur-slow: 520ms;
+}

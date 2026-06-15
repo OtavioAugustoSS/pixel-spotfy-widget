@@ -1,0 +1,20 @@
+/* Base — janela transparente (Electron), layout do palco. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+body {
+  background: transparent;
+  color: var(--text-body);
+  font-family: var(--font-body);
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: none;
+}
+canvas { image-rendering: pixelated; display: block; }
+::selection { background: var(--crimson-deep); color: var(--silver-1); }
+
+.stage {
+  position: fixed; inset: 0;
+  display: flex; align-items: flex-end; justify-content: flex-end;
+  padding: 16px; pointer-events: none;
+}
+.widget { pointer-events: auto; }

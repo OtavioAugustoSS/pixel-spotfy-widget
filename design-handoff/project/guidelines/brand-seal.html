@@ -1,0 +1,61 @@
+<!-- @dsCard group="Brand" viewport="700x200" name="The Seal — emblem & lockup" subtitle="The silver many-pointed Seal of the Fool. The mark, the play button, the favicon." -->
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8" /><link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; background: radial-gradient(120% 120% at 30% 30%, #12131f, #06060c); padding: 22px;
+    display: flex; gap: 28px; align-items: center; image-rendering: pixelated; }
+  canvas { image-rendering: pixelated; width: 120px; height: 120px; display: block; }
+  .lock { display: flex; flex-direction: column; }
+  .name { font-family: var(--font-display); color: var(--silver-1); font-size: 34px; line-height: 1;
+    text-shadow: 0 0 16px rgba(232,234,238,.2); }
+  .tag { font-family: var(--font-ui); color: var(--silver-3); font-size: 10px; letter-spacing: .28em;
+    text-transform: uppercase; margin-top: 10px; }
+  .tag b { color: var(--crimson-bright); }
+</style></head>
+<body>
+  <canvas id="seal"></canvas>
+  <div class="lock">
+    <div class="name">Espelho do Louco</div>
+    <div class="tag">Acima da <b>Bruma Cinzenta</b></div>
+  </div>
+  <script>
+    const cv = document.getElementById('seal'); const N = 44; cv.width = N; cv.height = N;
+    const x = cv.getContext('2d'); x.imageSmoothingEnabled = false;
+    const SIL = '#b9bdc8', HI = '#e8eaee', SH = '#5a6072', DK = '#3c4350', GD = '#d4af37', GDB = '#f4d98a';
+    const cxN = 22, cyN = 21;
+    function P(a, b, w, h, c) { x.fillStyle = c; x.fillRect(a, b, w, h); }
+    function M(a, b, w, h, c) { P(a, b, w, h, c); P(N - a - w, b, w, h, c); }
+    // glow
+    const g = x.createRadialGradient(cxN, cyN, 1, cxN, cyN, 22);
+    g.addColorStop(0, 'rgba(232,234,238,.20)'); g.addColorStop(0.5, 'rgba(212,175,55,.08)'); g.addColorStop(1, 'rgba(232,234,238,0)');
+    x.fillStyle = g; x.fillRect(0, 0, N, N);
+    // faint hexagram (the Path of the Fool star)
+    x.strokeStyle = 'rgba(90,96,114,0.55)'; x.lineWidth = 1;
+    function tri(flip) {
+      x.beginPath();
+      for (let a = 0; a < 3; a++) {
+        const ang = -Math.PI / 2 + (flip ? Math.PI / 3 : 0) + a * 2 * Math.PI / 3;
+        const X = cxN + Math.cos(ang) * 19, Y = cyN + Math.sin(ang) * 19;
+        a === 0 ? x.moveTo(X + 0.5, Y + 0.5) : x.lineTo(X + 0.5, Y + 0.5);
+      }
+      x.closePath(); x.stroke();
+    }
+    tri(0); tri(1);
+    // ── crown: central spike (forked) ──
+    P(21, 2, 2, 11, SIL); P(21, 1, 2, 1, HI);
+    P(20, 4, 1, 4, SH); P(23, 4, 1, 4, SH);
+    // ── crown horns sweeping out & up ──
+    M(12, 5, 2, 2, HI); M(13, 6, 2, 2, SIL); M(14, 8, 2, 2, SIL); M(15, 9, 2, 2, SIL); M(16, 11, 2, 2, SIL); M(17, 12, 2, 2, SIL);
+    M(18, 8, 2, 4, SIL);                              // inner barbs
+    // ── knot body (woven diamond) ──
+    M(17, 14, 2, 2, SIL); M(16, 16, 2, 2, SIL); M(15, 18, 2, 2, SIL);   // upper edges
+    P(19, 14, 6, 2, SIL);                            // top bar
+    P(18, 17, 8, 6, SH); P(19, 18, 6, 4, SIL);       // central knot block
+    M(18, 19, 2, 2, DK);                             // weave holes
+    P(20, 19, 4, 2, GDB); P(21, 20, 2, 2, GD);       // gold core
+    P(18, 23, 8, 2, SIL); P(19, 25, 6, 2, SH);       // lower diamond
+    // ── downward blade tail ──
+    P(21, 26, 2, 9, SIL); P(21, 33, 2, 3, SIL); P(21, 25, 2, 1, HI);
+    M(19, 27, 2, 2, SIL); M(19, 30, 2, 2, SIL);
+  </script>
+</body></html>

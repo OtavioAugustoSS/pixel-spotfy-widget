@@ -1,0 +1,46 @@
+<!-- @dsCard group="Brand" viewport="700x240" name="O Louco — the protagonist" subtitle="The hooded Fool: motifs & placeholder for your own character art." -->
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8" /><link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; background: linear-gradient(160deg,#0a0a12,#06060c); padding: 20px;
+    display: flex; gap: 24px; align-items: center; image-rendering: pixelated; }
+  .slot { position: relative; width: 150px; height: 188px; flex: none;
+    border: 3px solid var(--silver-2); box-shadow: 5px 5px 0 0 var(--void), 0 0 22px rgba(8,7,14,.8);
+    background:
+      radial-gradient(80% 60% at 50% 38%, rgba(150,160,180,.10), transparent 70%),
+      linear-gradient(180deg,#08070e,#0b0e14 55%,#10131f);
+    display: grid; place-items: center; overflow: hidden; }
+  /* corner sigils */
+  .corner { position: absolute; width: 9px; height: 9px; }
+  .corner::before, .corner::after { content:""; position:absolute; background: var(--silver-edge); }
+  .corner::before { width: 9px; height: 2px; } .corner::after { width: 2px; height: 9px; }
+  .corner.tl { top:-1px; left:-1px; } .corner.tr { top:-1px; right:-1px; }
+  .corner.tr::before { right:0; } .corner.tr::after { right:0; }
+  .corner.bl { bottom:-1px; left:-1px; } .corner.bl::before { bottom:0; } .corner.bl::after { bottom:0; }
+  .corner.br { bottom:-1px; right:-1px; } .corner.br::before { right:0; bottom:0; } .corner.br::after { right:0; bottom:0; }
+  .ph { text-align: center; color: var(--silver-3); font-family: var(--font-ui); padding: 0 14px; }
+  .ph .seal { font-size: 30px; color: var(--silver-2); line-height: 1; text-shadow: 0 0 10px rgba(232,234,238,.25); }
+  .ph .t { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; margin-top: 12px; line-height: 1.6; color: var(--silver-3); }
+  .ph .t b { color: var(--crimson-bright); }
+  .txt { color: var(--silver-2); }
+  .ttl { font-family: var(--font-display); color: var(--silver-1); font-size: 38px; line-height: 1.05;
+    text-shadow: 0 0 14px rgba(232,234,238,.18); }
+  .sub { font-family: var(--font-ui); font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--crimson-bright); margin: 8px 0 14px; }
+  .motifs { font-family: var(--font-body); font-size: 12px; line-height: 1.7; color: var(--silver-2); max-width: 360px; }
+  .motifs span { color: var(--candle); }
+</style></head>
+<body>
+  <div class="slot">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <div class="ph">
+      <div class="seal">✦</div>
+      <div class="t"><b>sua arte do Klein</b><br>aqui</div>
+    </div>
+  </div>
+  <div class="txt">
+    <div class="ttl">O Louco</div>
+    <div class="sub">Mr. Fool · Klein Moretti · Sequência 0</div>
+    <div class="motifs">Capuz e <span>tentáculos</span> · rosto sereno · a Bruma Cinzenta · constelações <span>carmesim</span> · o <span>Selo</span> do Caminho do Louco · a carta de tarô.</div>
+  </div>
+</body></html>

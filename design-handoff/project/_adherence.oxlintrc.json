@@ -1,0 +1,353 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/core/**",
+              "components/surfaces/**",
+              "ui_kits/widget/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Jacquard 24|DotGothic16|Pixelify Sans))/i]",
+        "message": "Font not provided by the design system. Available: Jacquard 24, DotGothic16, Pixelify Sans."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|glyph|children|key|ref|className|style|children)$/]",
+        "message": "<Badge> doesn't accept that prop. Declared props: variant, glyph, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:default|crimson|candle|silver)$/]",
+        "message": "<Badge> variant must be one of 'default' | 'crimson' | 'candle' | 'silver'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='glyph'] > Literal[value!=/^(?:play|pause|prev|next|shuffle|repeat|repeat1|volume|mute|queue|cross|seal|eye)$/]",
+        "message": "<Badge> glyph must be one of 'play' | 'pause' | 'prev' | 'next' | 'shuffle' | 'repeat' | 'repeat1' | 'volume' | 'mute' | 'queue' | 'cross' | 'seal' | 'eye'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IconButton'] > JSXAttribute > JSXIdentifier[name!=/^(?:glyph|size|active|key|ref|className|style|children)$/]",
+        "message": "<IconButton> doesn't accept that prop. Declared props: glyph, size, active."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IconButton'] > JSXAttribute[name.name='glyph'] > Literal[value!=/^(?:play|pause|prev|next|shuffle|repeat|repeat1|volume|mute|queue|cross|seal|eye)$/]",
+        "message": "<IconButton> glyph must be one of 'play' | 'pause' | 'prev' | 'next' | 'shuffle' | 'repeat' | 'repeat1' | 'volume' | 'mute' | 'queue' | 'cross' | 'seal' | 'eye'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IconButton'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:md|lg)$/]",
+        "message": "<IconButton> size must be one of 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Panel'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|corners|padded|children|key|ref|className|style|children)$/]",
+        "message": "<Panel> doesn't accept that prop. Declared props: title, corners, padded, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PixelCover'] > JSXAttribute > JSXIdentifier[name!=/^(?:seed|hue|size|framed|key|ref|className|style|children)$/]",
+        "message": "<PixelCover> doesn't accept that prop. Declared props: seed, hue, size, framed."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PixelCover'] > JSXAttribute[name.name='hue'] > Literal[value!=/^(?:crimson|silver|candle)$/]",
+        "message": "<PixelCover> hue must be one of 'crimson' | 'silver' | 'candle'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PixelGlyph'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|size|color|style|key|ref|className|style|children)$/]",
+        "message": "<PixelGlyph> doesn't accept that prop. Declared props: name, size, color, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PixelGlyph'] > JSXAttribute[name.name='name'] > Literal[value!=/^(?:play|pause|prev|next|shuffle|repeat|repeat1|volume|mute|queue|cross|seal|eye)$/]",
+        "message": "<PixelGlyph> name must be one of 'play' | 'pause' | 'prev' | 'next' | 'shuffle' | 'repeat' | 'repeat1' | 'volume' | 'mute' | 'queue' | 'cross' | 'seal' | 'eye'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ProgressBar'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|duration|onSeek|remaining|key|ref|className|style|children)$/]",
+        "message": "<ProgressBar> doesn't accept that prop. Declared props: value, duration, onSeek, remaining."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SigilButton'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|glyph|children|key|ref|className|style|children)$/]",
+        "message": "<SigilButton> doesn't accept that prop. Declared props: variant, glyph, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SigilButton'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|ghost|danger)$/]",
+        "message": "<SigilButton> variant must be one of 'primary' | 'ghost' | 'danger'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SigilButton'] > JSXAttribute[name.name='glyph'] > Literal[value!=/^(?:play|pause|prev|next|shuffle|repeat|repeat1|volume|mute|queue|cross|seal|eye)$/]",
+        "message": "<SigilButton> glyph must be one of 'play' | 'pause' | 'prev' | 'next' | 'shuffle' | 'repeat' | 'repeat1' | 'volume' | 'mute' | 'queue' | 'cross' | 'seal' | 'eye'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TrackRow'] > JSXAttribute > JSXIdentifier[name!=/^(?:index|title|artist|duration|seed|hue|active|onClick|key|ref|className|style|children)$/]",
+        "message": "<TrackRow> doesn't accept that prop. Declared props: index, title, artist, duration, seed, hue, active, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TrackRow'] > JSXAttribute[name.name='hue'] > Literal[value!=/^(?:crimson|silver|candle)$/]",
+        "message": "<TrackRow> hue must be one of 'crimson' | 'silver' | 'candle'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Badge": {
+        "replaces": []
+      },
+      "IconButton": {
+        "replaces": []
+      },
+      "Panel": {
+        "replaces": []
+      },
+      "PixelCover": {
+        "replaces": []
+      },
+      "PixelGlyph": {
+        "replaces": []
+      },
+      "ProgressBar": {
+        "replaces": []
+      },
+      "SigilButton": {
+        "replaces": []
+      },
+      "TrackRow": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--abyss",
+      "--abyss-2",
+      "--abyss-3",
+      "--accent",
+      "--accent-glow",
+      "--accent-press",
+      "--bg-inset",
+      "--bg-raised",
+      "--bg-surface",
+      "--bg-widget",
+      "--border-frame",
+      "--border-frame-lit",
+      "--border-pixel",
+      "--bw-frame",
+      "--bw-hair",
+      "--bw-heavy",
+      "--bw-pixel",
+      "--candle",
+      "--candle-deep",
+      "--crimson",
+      "--crimson-ash",
+      "--crimson-bright",
+      "--crimson-deep",
+      "--dur-base",
+      "--dur-drift",
+      "--dur-fast",
+      "--dur-slow",
+      "--ease-arcane",
+      "--ease-soft",
+      "--ease-step",
+      "--ease-step4",
+      "--font-body",
+      "--font-display",
+      "--font-ui",
+      "--fs-2xl",
+      "--fs-2xs",
+      "--fs-3xl",
+      "--fs-lg",
+      "--fs-md",
+      "--fs-sm",
+      "--fs-xl",
+      "--fs-xs",
+      "--fw-bold",
+      "--fw-normal",
+      "--glow-candle",
+      "--glow-crimson",
+      "--glow-silver",
+      "--grave",
+      "--img-render",
+      "--lh-body",
+      "--lh-snug",
+      "--lh-tight",
+      "--ls-body",
+      "--ls-display",
+      "--ls-label",
+      "--mist",
+      "--mist-deep",
+      "--mist-pale",
+      "--progress-fill",
+      "--progress-glow",
+      "--progress-track",
+      "--r-nick",
+      "--r-none",
+      "--r-pill",
+      "--shadow-candle",
+      "--shadow-crimson",
+      "--shadow-hard",
+      "--shadow-hard-lg",
+      "--shadow-inset",
+      "--shadow-silver",
+      "--silver-1",
+      "--silver-2",
+      "--silver-3",
+      "--silver-edge",
+      "--sp-0",
+      "--sp-1",
+      "--sp-10",
+      "--sp-12",
+      "--sp-2",
+      "--sp-3",
+      "--sp-4",
+      "--sp-5",
+      "--sp-6",
+      "--sp-8",
+      "--text-accent",
+      "--text-body",
+      "--text-display",
+      "--text-gilt",
+      "--text-muted",
+      "--type-body",
+      "--type-label",
+      "--type-nowplay",
+      "--type-seal",
+      "--type-title",
+      "--void",
+      "--widget-collapsed",
+      "--widget-expanded-w"
+    ],
+    "tokenKinds": {
+      "--void": "color",
+      "--abyss": "color",
+      "--abyss-2": "color",
+      "--abyss-3": "color",
+      "--grave": "color",
+      "--silver-1": "color",
+      "--silver-2": "color",
+      "--silver-3": "color",
+      "--silver-edge": "color",
+      "--crimson": "color",
+      "--crimson-bright": "color",
+      "--crimson-deep": "color",
+      "--crimson-ash": "color",
+      "--mist": "color",
+      "--mist-pale": "color",
+      "--mist-deep": "color",
+      "--candle": "color",
+      "--candle-deep": "color",
+      "--bg-widget": "color",
+      "--bg-surface": "color",
+      "--bg-raised": "color",
+      "--bg-inset": "color",
+      "--text-display": "font",
+      "--text-body": "font",
+      "--text-muted": "font",
+      "--text-accent": "font",
+      "--text-gilt": "font",
+      "--border-pixel": "color",
+      "--border-frame": "color",
+      "--border-frame-lit": "color",
+      "--accent": "color",
+      "--accent-glow": "color",
+      "--accent-press": "color",
+      "--progress-track": "color",
+      "--progress-fill": "color",
+      "--progress-glow": "color",
+      "--glow-crimson": "shadow",
+      "--glow-candle": "shadow",
+      "--glow-silver": "shadow",
+      "--font-display": "font",
+      "--font-body": "font",
+      "--font-ui": "font",
+      "--fs-2xs": "spacing",
+      "--fs-xs": "spacing",
+      "--fs-sm": "spacing",
+      "--fs-md": "spacing",
+      "--fs-lg": "spacing",
+      "--fs-xl": "spacing",
+      "--fs-2xl": "spacing",
+      "--fs-3xl": "spacing",
+      "--fw-normal": "other",
+      "--fw-bold": "other",
+      "--lh-tight": "other",
+      "--lh-snug": "other",
+      "--lh-body": "other",
+      "--ls-display": "spacing",
+      "--ls-body": "spacing",
+      "--ls-label": "spacing",
+      "--type-seal": "font",
+      "--type-title": "font",
+      "--type-nowplay": "font",
+      "--type-body": "font",
+      "--type-label": "font",
+      "--img-render": "other",
+      "--sp-0": "spacing",
+      "--sp-1": "spacing",
+      "--sp-2": "spacing",
+      "--sp-3": "spacing",
+      "--sp-4": "spacing",
+      "--sp-5": "spacing",
+      "--sp-6": "spacing",
+      "--sp-8": "spacing",
+      "--sp-10": "spacing",
+      "--sp-12": "spacing",
+      "--r-none": "spacing",
+      "--r-nick": "spacing",
+      "--r-pill": "spacing",
+      "--bw-hair": "spacing",
+      "--bw-pixel": "spacing",
+      "--bw-frame": "spacing",
+      "--bw-heavy": "spacing",
+      "--shadow-hard": "shadow",
+      "--shadow-hard-lg": "shadow",
+      "--shadow-inset": "shadow",
+      "--shadow-crimson": "shadow",
+      "--shadow-candle": "shadow",
+      "--shadow-silver": "shadow",
+      "--widget-collapsed": "spacing",
+      "--widget-expanded-w": "spacing",
+      "--ease-step": "other",
+      "--ease-step4": "other",
+      "--ease-arcane": "other",
+      "--ease-soft": "other",
+      "--dur-fast": "other",
+      "--dur-base": "other",
+      "--dur-slow": "other",
+      "--dur-drift": "other"
+    },
+    "fontFamilies": [
+      "DotGothic16",
+      "Jacquard 24",
+      "Pixelify Sans"
+    ]
+  }
+}

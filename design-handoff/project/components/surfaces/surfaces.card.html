@@ -1,0 +1,50 @@
+<!-- @dsCard group="Components" viewport="700x340" name="Surfaces — Panel, ProgressBar, TrackRow, Cover" subtitle="The framed chrome and the queue, composed" -->
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8" /><link rel="stylesheet" href="../../styles.css" />
+<style>
+  body { margin: 0; background: linear-gradient(160deg,#0a0a12,#06060c); padding: 22px; font-family: var(--font-body);
+    color: var(--silver-2); image-rendering: pixelated; display: flex; gap: 22px; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; gap: 14px; }
+</style></head>
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script type="text/babel" data-presets="react">
+    const { Panel, ProgressBar, TrackRow, PixelCover } = window.EspelhoDoLoucoDesignSystem_28896b;
+    function Demo() {
+      const [v, setV] = React.useState(0.42);
+      const [active, setActive] = React.useState(0);
+      const q = [
+        { t: 'O Sermão do Louco', a: 'Coral dos Anjos Caídos', d: 213, seed: 19, hue: 'silver' },
+        { t: 'Pêndulo de Prata', a: 'A. Z.', d: 187, seed: 31, hue: 'candle' },
+        { t: 'Constelação Carmesim', a: 'Roselle Gustav', d: 274, seed: 5, hue: 'crimson' }
+      ];
+      return (
+        <div style={{ display: 'flex', gap: 22, alignItems: 'flex-start' }}>
+          <Panel style={{ width: 250 }}>
+            <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 14 }}>
+              <PixelCover seed={7} hue="crimson" size={52} />
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontFamily: 'var(--font-body)', fontSize: 15, color: 'var(--silver-1)' }}>Acima da Bruma</div>
+                <div style={{ fontFamily: 'var(--font-ui)', fontSize: 10, color: 'var(--silver-3)', marginTop: 3 }}>Arrodes</div>
+              </div>
+            </div>
+            <ProgressBar value={v} duration={248} onSeek={setV} />
+          </Panel>
+          <Panel title="Próximas visões" padded={false} style={{ width: 270 }}>
+            <div style={{ padding: '8px 8px' }}>
+              {q.map((x, i) => (
+                <TrackRow key={i} index={i + 1} title={x.t} artist={x.a} duration={x.d}
+                  seed={x.seed} hue={x.hue} active={active === i} onClick={() => setActive(i)} />
+              ))}
+            </div>
+          </Panel>
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+  </script>
+</body></html>

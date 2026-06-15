@@ -1,0 +1,175 @@
+/* ════════════════════════════════════════════════════════════════════
+   ESPELHO DO LOUCO — chrome do widget (2 modos: mini + expandido)
+   Arte real do Klein/O Louco (Gemini) + atmosfera animada por cima.
+   ════════════════════════════════════════════════════════════════════ */
+.elo-mini, .elo-expanded {
+  position: relative; background: var(--abyss);
+  border: 3px solid var(--silver-2);
+  box-shadow: 5px 5px 0 0 var(--void), 0 0 0 1px var(--void) inset, 0 0 22px rgba(8,7,14,0.8);
+  image-rendering: pixelated; font-family: var(--font-body);
+}
+
+/* baroque corner sigils */
+.elo-corner { position: absolute; width: 8px; height: 8px; z-index: 8; pointer-events: none; }
+.elo-corner::before, .elo-corner::after { content: ""; position: absolute; background: var(--silver-edge); }
+.elo-corner::before { width: 8px; height: 2px; top: 0; left: 0; }
+.elo-corner::after  { width: 2px; height: 8px; top: 0; left: 0; }
+.elo-corner.tr { top: -1px; right: -1px; transform: scaleX(-1); }
+.elo-corner.tl { top: -1px; left: -1px; }
+.elo-corner.br { bottom: -1px; right: -1px; transform: scale(-1,-1); }
+.elo-corner.bl { bottom: -1px; left: -1px; transform: scaleY(-1); }
+.elo-corner i { position: absolute; width: 2px; height: 2px; background: var(--crimson); top: 3px; left: 3px; }
+
+/* atmosfera animada (estrelas/névoa/faíscas) sobreposta à arte */
+.elo-atmo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; mix-blend-mode: screen; }
+.elo-c-pin { position: absolute; top: 5px; right: 6px; width: 3px; height: 3px; background: var(--crimson-bright); box-shadow: 0 0 5px var(--crimson-bright); z-index: 6; animation: eloBlink 2.4s steps(1) infinite; }
+@keyframes eloBlink { 0%,80%{opacity:1} 90%{opacity:0.2} 100%{opacity:1} }
+.elo-c-prog { position: absolute; left: 3px; right: 3px; bottom: 3px; height: 3px; background: rgba(20,24,36,0.7); z-index: 6; }
+.elo-c-prog > i { display: block; height: 100%; background: var(--crimson); box-shadow: 0 0 6px var(--crimson-bright); transition: width 0.25s linear; }
+.elo-drag { position: absolute; top: 0; left: 0; right: 0; height: 18px; z-index: 7; -webkit-app-region: drag; }
+
+/* slow float da arte */
+@keyframes eloFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .elo-c-pin { animation: none !important; } .elo-art-float { animation: none !important; } }
+
+/* ── MINI ── */
+.elo-mini { width: 200px; }
+.elo-mini-stage { position: relative; height: 124px; overflow: hidden; border-bottom: 2px solid var(--grave); cursor: pointer; display: grid; place-items: center; }
+.elo-mini-seal { position: relative; z-index: 1; height: 80%; width: auto; display: block; image-rendering: pixelated; filter: drop-shadow(0 0 9px rgba(200,16,46,0.5)); }
+.elo-mini-seal.elo-art-float { animation: eloFloat 6s ease-in-out infinite; }
+.elo-mini-grad { position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: linear-gradient(180deg, rgba(8,7,14,0.35) 0%, transparent 35%, transparent 60%, rgba(8,7,14,0.92) 100%); }
+.elo-mini-info { padding: 8px 8px 12px; }
+.elo-mini-title { font-family: var(--font-body); font-size: 13px; color: var(--silver-1); text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.elo-mini-artist { font-family: var(--font-ui); font-size: 9px; letter-spacing: .08em; color: var(--silver-3); text-align: center;
+  margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.elo-mini-ctrls { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 8px; }
+.elo-mini .elo-btn { width: 28px; height: 28px; }
+.elo-mini .elo-play { width: 38px; height: 38px; }
+
+/* ── EXPANDIDO ── */
+.elo-expanded { width: 340px; }
+.elo-header {
+  position: relative; height: 214px; overflow: hidden; border-bottom: 2px solid var(--grave);
+  display: grid; place-items: center; -webkit-app-region: drag;
+  background:
+    radial-gradient(72% 62% at 50% 42%, rgba(38,34,64,0.55), transparent 72%),
+    linear-gradient(180deg, #0a0d15 0%, #0b0e14 58%, #0c0f17 100%);
+}
+/* halo de luz atrás da figura (separa a silhueta escura do fundo) */
+.elo-h-halo {
+  position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%);
+  width: 215px; height: 215px; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(184,194,224,0.22) 0%, rgba(200,16,46,0.10) 42%, transparent 70%);
+  animation: eloBreathe 5s ease-in-out infinite;
+}
+@keyframes eloBreathe { 0%,100% { opacity: 0.7; transform: translate(-50%,-50%) scale(1); } 50% { opacity: 1; transform: translate(-50%,-50%) scale(1.08); } }
+.elo-header .elo-atmo { z-index: 1; }
+.elo-hero {
+  position: relative; z-index: 2; height: 99%; width: auto; display: block;
+  filter: brightness(1.16) contrast(1.06) drop-shadow(0 0 12px rgba(184,194,224,0.32)) drop-shadow(0 0 24px rgba(200,16,46,0.18));
+}
+.elo-hero.elo-art-float { animation: eloFloat 7s ease-in-out infinite; }
+.elo-h-grad { position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: linear-gradient(180deg, rgba(8,7,14,0.30) 0%, transparent 24%, transparent 68%, rgba(11,14,20,0.96) 100%); }
+.elo-h-fog { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; z-index: 3; pointer-events: none;
+  background: linear-gradient(to top, rgba(94,83,86,0.22), transparent); }
+.elo-h-label { position: absolute; top: 8px; left: 10px; z-index: 4; font-family: var(--font-ui);
+  font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--silver-2); text-shadow: 0 1px 2px var(--void); }
+.elo-collapse { position: absolute; top: 6px; right: 6px; z-index: 5; width: 22px; height: 22px;
+  display: grid; place-items: center; background: rgba(11,14,20,0.7); border: 2px solid var(--silver-3);
+  color: var(--silver-2); cursor: pointer; transition: all var(--dur-fast) var(--ease-soft); -webkit-app-region: no-drag; }
+.elo-collapse:hover { color: var(--silver-1); border-color: var(--silver-1); box-shadow: 0 0 8px rgba(232,234,238,0.25); }
+.elo-collapse:active { transform: scale(0.9); }
+
+.elo-body { padding: 12px 14px 14px; }
+
+/* now playing */
+.elo-now { display: flex; gap: 12px; align-items: center; }
+.elo-cover { position: relative; width: 56px; height: 56px; flex: none; border: 2px solid var(--silver-2); box-shadow: 3px 3px 0 0 var(--void); }
+.elo-cover canvas, .elo-cover img { width: 100%; height: 100%; display: block; image-rendering: pixelated; object-fit: cover; }
+.elo-cover.spin { animation: eloScry 3.6s ease-in-out infinite; }
+@keyframes eloScry { 0%,100% { box-shadow: 3px 3px 0 0 var(--void), 0 0 0 0 rgba(200,16,46,0); } 50% { box-shadow: 3px 3px 0 0 var(--void), 0 0 13px 0 rgba(200,16,46,.45); } }
+.elo-meta { min-width: 0; flex: 1; }
+.elo-title { font-family: var(--font-body); font-size: 16px; line-height: 1.2; color: var(--silver-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.elo-artist { font-family: var(--font-ui); font-size: 11px; letter-spacing: 0.06em; color: var(--silver-3); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.elo-fav { flex: none; width: 26px; height: 26px; display: grid; place-items: center; cursor: pointer; background: none; border: none; -webkit-app-region: no-drag; opacity: 0.55; transition: all var(--dur-fast) var(--ease-soft); }
+.elo-fav img { width: 20px; height: auto; image-rendering: pixelated; display: block; }
+.elo-fav:hover { opacity: 0.85; }
+.elo-fav.on { opacity: 1; filter: drop-shadow(0 0 5px var(--crimson)); }
+
+/* seal symbol */
+.elo-seal-ic { display: block; }
+
+/* progress */
+.elo-seek { margin: 14px 0 10px; }
+.elo-track { position: relative; height: 8px; background: var(--abyss-3); border: 2px solid var(--grave); cursor: pointer; -webkit-app-region: no-drag; }
+.elo-fill { position: absolute; top: 0; left: 0; bottom: 0; background: var(--crimson); box-shadow: 0 0 8px var(--crimson-bright); }
+.elo-fill::after { content: ""; position: absolute; right: -1px; top: -3px; width: 4px; height: 10px; background: var(--crimson-bright); box-shadow: 0 0 8px var(--crimson-bright); }
+.elo-times { display: flex; justify-content: space-between; margin-top: 5px; font-family: var(--font-ui); font-size: 10px; letter-spacing: 0.08em; color: var(--silver-3); }
+
+/* transport */
+.elo-controls { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 6px 0 2px; }
+.elo-btn { background: none; border: 2px solid transparent; color: var(--silver-2); cursor: pointer; width: 34px; height: 34px; display: grid; place-items: center; position: relative; -webkit-app-region: no-drag;
+  transition: color var(--dur-fast) var(--ease-soft), transform var(--dur-fast) var(--ease-arcane); }
+.elo-btn:hover { color: var(--silver-1); }
+.elo-btn:hover::before { opacity: 0.5; }
+.elo-btn::before { content: ""; position: absolute; inset: 4px; border: 1px solid var(--silver-3); opacity: 0; transition: opacity var(--dur-fast); transform: rotate(45deg); }
+.elo-btn:active { transform: scale(0.86); }
+.elo-btn.active { color: var(--crimson-bright); filter: drop-shadow(0 0 4px var(--crimson)); }
+.elo-btn.active::before { opacity: 0.7; border-color: var(--crimson-deep); }
+
+.elo-play { width: 48px; height: 48px; border: 2px solid var(--silver-2); background: var(--abyss-3); color: var(--silver-1); position: relative; box-shadow: 3px 3px 0 0 var(--void); overflow: visible; }
+.elo-play:hover { border-color: var(--crimson); color: var(--crimson-bright); box-shadow: 3px 3px 0 0 var(--void), 0 0 14px rgba(200,16,46,0.5); }
+.elo-play:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 0 var(--void), 0 0 18px rgba(200,16,46,0.6); }
+.elo-play .seal-bg { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0.16; pointer-events: none; }
+.elo-play .seal-bg img { width: 34px; height: auto; image-rendering: pixelated; }
+.elo-play .glyph { position: relative; z-index: 1; display: grid; place-items: center; }
+
+/* volume */
+.elo-vol { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 2px solid var(--grave); color: var(--silver-3); }
+.elo-vol button { background: none; border: none; color: var(--silver-3); cursor: pointer; display: grid; place-items: center; transition: color var(--dur-fast); -webkit-app-region: no-drag; }
+.elo-vol button:hover { color: var(--silver-1); }
+.elo-vol-track { position: relative; flex: 1; height: 6px; background: var(--abyss-3); border: 2px solid var(--grave); cursor: pointer; -webkit-app-region: no-drag; }
+.elo-vol-fill { position: absolute; top: 0; left: 0; bottom: 0; background: var(--silver-2); }
+.elo-vol-fill::after { content: ""; position: absolute; right: -1px; top: -2px; width: 3px; height: 8px; background: var(--silver-1); }
+
+/* queue */
+.elo-queue { margin-top: 14px; }
+.elo-q-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.elo-q-title { font-family: var(--font-ui); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver-2); }
+.elo-q-rule { flex: 1; height: 1px; background: linear-gradient(90deg, var(--grave), transparent); }
+.elo-q-list { display: flex; flex-direction: column; gap: 2px; max-height: 100px; overflow-y: auto; padding-right: 2px; -webkit-app-region: no-drag; }
+.elo-q-item { display: flex; align-items: center; gap: 10px; padding: 5px 6px; cursor: pointer; border: 1px solid transparent; transition: background var(--dur-fast), border-color var(--dur-fast); }
+.elo-q-item:hover { background: var(--abyss-3); border-color: var(--grave); }
+.elo-q-num { width: 14px; text-align: center; font-family: var(--font-ui); font-size: 10px; color: var(--silver-3); flex: none; }
+.elo-q-cover { width: 28px; height: 28px; flex: none; border: 1px solid var(--silver-3); }
+.elo-q-cover canvas, .elo-q-cover img { width: 100%; height: 100%; display: block; image-rendering: pixelated; object-fit: cover; }
+.elo-q-meta { min-width: 0; flex: 1; }
+.elo-q-t { font-size: 12px; color: var(--silver-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.elo-q-a { font-family: var(--font-ui); font-size: 9px; letter-spacing: 0.05em; color: var(--silver-3); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.elo-q-list::-webkit-scrollbar { width: 5px; }
+.elo-q-list::-webkit-scrollbar-thumb { background: var(--grave); }
+.elo-q-list::-webkit-scrollbar-track { background: transparent; }
+
+/* ── tela de conexão ── */
+.elo-connect {
+  width: 224px; position: relative; padding: 24px 18px 18px; text-align: center;
+  background: radial-gradient(120% 80% at 50% 0%, rgba(138,15,26,0.14), transparent 60%), var(--abyss);
+  border: 3px solid var(--silver-2);
+  box-shadow: 5px 5px 0 0 var(--void), 0 0 0 1px var(--void) inset, 0 0 22px rgba(8,7,14,0.8);
+  -webkit-app-region: drag; image-rendering: pixelated;
+}
+.elo-connect-seal { width: 76px; height: auto; image-rendering: pixelated; display: block; margin: 0 auto 12px;
+  filter: drop-shadow(0 0 8px rgba(200,16,46,0.4)); animation: eloFloat 6s ease-in-out infinite; }
+.elo-connect-title { font-family: var(--font-display); font-size: 24px; line-height: 1.1; color: var(--silver-1); }
+.elo-connect-sub { font-family: var(--font-ui); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver-3); margin-top: 6px; }
+.elo-connect-btn { -webkit-app-region: no-drag; margin-top: 18px; width: 100%; padding: 10px; cursor: pointer;
+  background: var(--abyss-3); border: 2px solid var(--crimson-deep); color: var(--silver-1);
+  font-family: var(--font-body); font-size: 13px; box-shadow: 3px 3px 0 0 var(--void);
+  transition: all var(--dur-fast) var(--ease-soft); }
+.elo-connect-btn:hover { border-color: var(--crimson); color: var(--crimson-bright); box-shadow: 3px 3px 0 0 var(--void), 0 0 14px rgba(200,16,46,0.5); }
+.elo-connect-btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 0 var(--void); }
+.elo-connect-btn:disabled { opacity: 0.6; cursor: default; }

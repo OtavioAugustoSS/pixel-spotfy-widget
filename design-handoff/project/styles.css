@@ -1,0 +1,10 @@
+/* ════════════════════════════════════════════════════════════════════
+   ESPELHO DO LOUCO — Design System · global entry
+   "Above the Gray Fog." A pixel-art, victorian-gothic cosmic-horror
+   music widget themed on The Fool (Mr. Fool / Klein Moretti).
+   This file is @import lines only — consumers link THIS file.
+   ════════════════════════════════════════════════════════════════════ */
+@import url('./tokens/fonts.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/typography.css');
+@import url('./tokens/spacing.css');

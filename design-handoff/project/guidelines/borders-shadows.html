@@ -1,0 +1,23 @@
+<!-- @dsCard group="Spacing" viewport="700x190" name="Borders & shadows — hard, never soft" subtitle="Chunky pixel borders, HARD drop shadows; only crimson/candle glows bloom." -->
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8" /><link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; background: var(--abyss); padding: 22px; font-family: var(--font-ui); image-rendering: pixelated;
+    display: flex; gap: 24px; align-items: center; }
+  .demo { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .box { width: 64px; height: 48px; background: var(--abyss-3); display: grid; place-items: center;
+    color: var(--silver-2); font-size: 9px; }
+  .t { font-size: 9px; color: var(--silver-3); letter-spacing: .06em; text-align: center; }
+  .b-pixel { border: 2px solid var(--grave); }
+  .b-frame { border: 3px solid var(--silver-2); }
+  .s-hard { border: 2px solid var(--grave); box-shadow: var(--shadow-hard-lg); }
+  .s-crimson { border: 2px solid var(--crimson); box-shadow: var(--shadow-crimson); }
+  .s-candle { border: 2px solid var(--candle-deep); box-shadow: var(--shadow-candle); }
+</style></head>
+<body>
+  <div class="demo"><div class="box b-pixel">2px</div><div class="t">--bw-pixel<br>grave</div></div>
+  <div class="demo"><div class="box b-frame">3px</div><div class="t">--bw-frame<br>silver</div></div>
+  <div class="demo"><div class="box s-hard">hard</div><div class="t">--shadow-<br>hard-lg</div></div>
+  <div class="demo"><div class="box s-crimson">glow</div><div class="t">--shadow-<br>crimson</div></div>
+  <div class="demo"><div class="box s-candle">glow</div><div class="t">--shadow-<br>candle</div></div>
+</body></html>
